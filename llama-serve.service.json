@@ -1,0 +1,26 @@
+{
+  "id": "ocr",
+  "name": "Text recognition (OCR)",
+  "description": "Reads the text in page images and scans on the CPU with RapidOCR (PP-OCR models, no GPU needed) -- ai-serve's /api/ocr takes it for plain text when there is no GPU.",
+  "command": ["./run.sh"],
+  "env": {"PORT": "{port}"},
+  "port": 8107,
+  "bind": "127.0.0.1",
+  "match": ["ocr_plugin.app"],
+  "health_path": "/health",
+  "status_path": "/plugin/status",
+  "category": "ai",
+  "icon": "book",
+  "identity": "none",
+  "maturity": "alpha",
+  "ui": false,
+  "provides": {
+    "ocr": {
+      "catalog": "/v1/catalog",
+      "recognize": "/v1/recognize",
+      "status": "/plugin/status",
+      "release": "/plugin/release",
+      "logs": "/plugin/logs"
+    }
+  }
+}

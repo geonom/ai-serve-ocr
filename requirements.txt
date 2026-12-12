@@ -1,0 +1,4 @@
+fastapi>=0.110
+uvicorn>=0.29
+rapidocr>=3.10,<4
+onnxruntime>=1.20
